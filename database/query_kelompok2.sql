@@ -1,6 +1,7 @@
 -- ============================================================================
--- UJIAN SUB SUMATIF (UTS) BASIS DATA LANJUT - SEMESTER GASAL 2026/2027
--- File: query_kelompok_dapurmanis.sql (Jawaban Terstruktur Per Soal)
+-- UJIAN SUMATIF SEMESTER GASAL 2026/2027 - BASIS DATA LANJUT
+-- File: query_kelompok2.sql (Kumpulan Query Bab 1-3 & Uji Stored Procedure Bab 7)
+-- Prodi: D4 Manajemen Informatika - Universitas Negeri Surabaya
 -- Studi Kasus: E-Commerce Bakery & Patisserie "Dapur Manis" (db_dapurmanis)
 -- Anggota Kelompok:
 -- 1. Dilla Angelina Damiri (25091397095)
@@ -63,25 +64,30 @@ ORDER BY potensi_laba_total_stok DESC;
 -- SOAL 3: SQL MULTI TABEL / JOIN (BAB 2)
 -- ============================================================================
 
--- [Query 3.1] JOIN Menggabungkan >= 3 Tabel (5 Tabel Sekaligus)
--- Pertanyaan Bisnis: Bagaimana rincian lengkap pesanan pelanggan yang membeli kue dengan tambahan aksesoris (add-on) beserta tulisan ucapan di kue untuk panduan produksi tim dekorasi dapur?
+-- [Query 3.1] JOIN Menggabungkan >= 3 Tabel (6 Tabel Sekaligus via Tabel Perantara Add-on)
+-- Pertanyaan Bisnis: Bagaimana rincian lengkap pesanan pelanggan yang membeli kue dengan tulisan ucapan beserta daftar aksesoris (add-on) yang dipilih untuk panduan produksi tim dekorasi dapur?
 SELECT 
     ps.no_order,
     ps.tanggal_kirim,
-    pl.nama_pelanggan,
+    COALESCE(pl.nama_pelanggan, 'Walk-in Guest') AS nama_pelanggan,
     pr.nama_produk,
     vp.nama_porsi,
-    ad.nama_addon,
     dp.tulisan_kue,
+    COALESCE(GROUP_CONCAT(ad.nama_addon SEPARATOR ', '), 'Tanpa Add-on') AS daftar_addon,
     dp.qty,
     dp.subtotal_item
 FROM detail_pesanan dp
 JOIN pesanan ps ON dp.id_pesanan = ps.id_pesanan
-JOIN pelanggan pl ON ps.id_pelanggan = pl.id_pelanggan
+LEFT JOIN pelanggan pl ON ps.id_pelanggan = pl.id_pelanggan
 JOIN varian_porsi vp ON dp.id_varian = vp.id_varian
 JOIN produk pr ON vp.id_produk = pr.id_produk
-JOIN addon_kue ad ON dp.id_addon = ad.id_addon
+LEFT JOIN detail_pesanan_addon dpa ON dp.id_detail = dpa.id_detail
+LEFT JOIN addon_kue ad ON dpa.id_addon = ad.id_addon
 WHERE dp.tulisan_kue IS NOT NULL
+GROUP BY 
+    dp.id_detail, ps.no_order, ps.tanggal_kirim, 
+    pl.nama_pelanggan, pr.nama_produk, vp.nama_porsi, 
+    dp.tulisan_kue, dp.qty, dp.subtotal_item
 ORDER BY ps.tanggal_kirim ASC;
 
 
@@ -170,3 +176,34 @@ WHERE vp1.harga_jual = (
     WHERE vp2.id_produk = vp1.id_produk
 )
 ORDER BY vp1.harga_jual DESC;
+
+
+
+-- ============================================================================
+-- SOAL 8: PERINTAH UJI STORED PROCEDURE / CALL (BAB 7)
+-- ============================================================================
+
+-- [Uji Procedure 8.1] Parameter IN + Validasi SIGNAL (Skenario Ditolak Validasi)
+-- Pertanyaan Bisnis: Bagaimana sistem menolak otomatis apabila admin mencoba menambahkan varian porsi baru dengan harga jual yang lebih rendah daripada harga modalnya?
+CALL sp_tambah_varian_produk(1, 'mini', 'Mini Cup 100ml', 20000.00, 15000.00, 10);
+
+
+-- [Uji Procedure 8.2] Parameter IN + Validasi SIGNAL (Skenario Berhasil)
+-- Pertanyaan Bisnis: Bagaimana proses penambahan varian porsi baru ('Mini Cup 100ml') pada produk Strawberry Shortcake apabila harga jual sudah lebih tinggi dari modal dan stok valid?
+CALL sp_tambah_varian_produk(1, 'mini', 'Mini Cup 100ml', 10000.00, 16000.00, 20);
+
+
+-- [Uji Procedure 8.3] Parameter OUT
+-- Pertanyaan Bisnis: Berapa total jumlah pesanan berstatus 'Selesai' dan total akumulasi nominal belanja pelanggan atas nama Citra Kirana Dewi (ID Pelanggan 3)?
+CALL sp_ringkasan_belanja_pelanggan(3, @total_transaksi, @total_belanja);
+SELECT @total_transaksi AS jumlah_pesanan_selesai, @total_belanja AS total_akumulasi_belanja;
+
+
+-- [Uji Procedure 8.4] Transaksi Multi-Tabel (COMMIT + Pemicu Trigger Pengurang Stok)
+-- Pertanyaan Bisnis: Bagaimana proses transaksi cepat untuk pesanan baru pelanggan Alya Putri Maharani (ID 1) membeli 2 potong Strawberry Shortcake sehingga pesanan tercatat, poin bertambah, dan stok otomatis berkurang?
+CALL sp_proses_checkout_cepat('DM-20261215-9901', 1, 1, 2, 'Selamat Wisuda!', 'pickup', 'Ambil Sendiri di Toko Dapur Manis', 'QRIS');
+
+
+-- [Uji Procedure 8.5] Transaksi Multi-Tabel (ROLLBACK Saat Stok Tidak Mencukupi)
+-- Pertanyaan Bisnis: Bagaimana mekanisme pembatalan otomatis (ROLLBACK) apabila pelanggan memesan jumlah kuantitas kue melebihi sisa stok yang tersedia di dapur?
+CALL sp_proses_checkout_cepat('DM-20261215-9902', 1, 1, 999, NULL, 'pickup', 'Ambil Sendiri di Toko Dapur Manis', 'QRIS');
