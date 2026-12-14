@@ -207,3 +207,9 @@ CALL sp_proses_checkout_cepat('DM-20261215-9901', 1, 1, 2, 'Selamat Wisuda!', 'p
 -- [Uji Procedure 8.5] Transaksi Multi-Tabel (ROLLBACK Saat Stok Tidak Mencukupi)
 -- Pertanyaan Bisnis: Bagaimana mekanisme pembatalan otomatis (ROLLBACK) apabila pelanggan memesan jumlah kuantitas kue melebihi sisa stok yang tersedia di dapur?
 CALL sp_proses_checkout_cepat('DM-20261215-9902', 1, 1, 999, NULL, 'pickup', 'Ambil Sendiri di Toko Dapur Manis', 'QRIS');
+
+-- [Uji Procedure 8.6] Uji Pembatasan Hak Akses User 'app_checkout'@'localhost' (INSERT Langsung Ditolak)
+-- Pertanyaan Bisnis: Bagaimana sistem keamanan basis data mencegah user aplikasi checkout ('app_checkout') melakukan bypass dengan menyisipkan data pesanan secara langsung ke tabel pesanan tanpa melalui prosedur resmi?
+-- Catatan: Dijalankan setelah login sebagai user 'app_checkout'@'localhost' (Menghasilkan ERROR 1142: INSERT command denied)
+INSERT INTO pesanan (no_order, tanggal_kirim, alamat_tujuan, subtotal_produk, total_bayar)
+VALUES ('DM-ILEGAL-001', CURDATE(), 'Tes Bypass Langsung', 50000.00, 50000.00);
