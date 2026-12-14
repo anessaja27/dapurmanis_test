@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dapur Manis - Tentang Kami</title>
+    <meta
+      name="description"
+      content="Kenali lebih dekat Dapur Manis, toko kue rumahan yang berdiri sejak 2020."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="logo">
+        <img src="assets/images/logo_dapurmanis.png" alt="Logo Dapur Manis" class="logo-img" />
+        <div class="logo-text">
+          <h1>Dapur Manis</h1>
+          <p>Kue Lezat, Harga Bersahabat</p>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="tentang.html" class="aktif">Tentang Kami</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- SECTION: TENTANG -->
+    <section class="fade-in">
+      <h2>Tentang Kami</h2>
+      <div class="tentang-wrapper">
+        <div class="tentang-teks">
+          <p>
+            <strong>Dapur Manis</strong> adalah usaha kue rumahan yang didirikan
+            pada tahun 2020. Berawal dari hobi membuat kue untuk keluarga, kami
+            mulai menerima pesanan dari teman-teman terdekat hingga akhirnya
+            berkembang menjadi toko kue kecil yang melayani berbagai kalangan.
+          </p>
+          <p>
+            Kami percaya bahwa kue yang enak tidak harus mahal. Setiap produk
+            yang kami buat menggunakan bahan-bahan pilihan yang segar dan
+            berkualitas, tanpa bahan pengawet berlebihan, sehingga tetap aman
+            untuk dikonsumsi oleh seluruh anggota keluarga.
+          </p>
+          <p>
+            Kepuasan pelanggan adalah prioritas utama kami. Kami selalu berusaha
+            menjaga kualitas rasa dan tampilan kue agar setiap momen spesial
+            Anda menjadi lebih berkesan.
+          </p>
+
+          <h3>Visi Kami</h3>
+          <p>
+            Menjadi toko kue online terpercaya yang dikenal dengan kualitas rasa
+            dan pelayanan yang ramah.
+          </p>
+
+          <h3>Misi Kami</h3>
+          <ul>
+            <li>Menggunakan bahan-bahan berkualitas tinggi</li>
+            <li>Menjaga kebersihan dan higienitas dalam proses pembuatan</li>
+            <li>Memberikan harga yang terjangkau untuk semua kalangan</li>
+            <li>Terus berinovasi dalam menciptakan variasi produk baru</li>
+          </ul>
+
+          <h3>Mengapa Memilih Kami?</h3>
+          <button class="toggle-btn" id="btnAlasan" onclick="toggleAlasan()">
+            Tampilkan Alasan
+          </button>
+          <div class="konten-tersembunyi" id="infoAlasan">
+            <i class="fa-solid fa-circle-check" style="color: #27ae60; margin-right: 4px;"></i> Dibuat langsung oleh tangan ahli<br />
+            <i class="fa-solid fa-circle-check" style="color: #27ae60; margin-right: 4px;"></i> Bisa custom ukuran dan dekorasi<br />
+            <i class="fa-solid fa-circle-check" style="color: #27ae60; margin-right: 4px;"></i> Pengiriman ke seluruh kota<br />
+            <i class="fa-solid fa-circle-check" style="color: #27ae60; margin-right: 4px;"></i> Harga mulai dari Rp 25.000<br />
+            <i class="fa-solid fa-circle-check" style="color: #27ae60; margin-right: 4px;"></i> Sudah dipercaya 500+ pelanggan
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: TIM (8 ORANG) -->
+    <section class="fade-in">
+      <h2>Tim Kami</h2>
+      <p style="color: #6b555a; margin-bottom: 20px; font-size: 14.5px;">
+        Kenali para ahli berdedikasi di balik kelezatan kue, pastry renyah, dan senyuman manis setiap pesanan Anda di Dapur Manis.
+      </p>
+      <div class="tim-grid">
+        <div class="tim-card">
+          <img src="images/team_1.jpg" alt="Sari Dewi" class="avatar-img" />
+          <h4>Sari Dewi</h4>
+          <p>Pendiri & Head Pastry Chef</p>
+          <span class="tim-badge"><i class="fa-solid fa-cake-candles"></i> Master Baker</span>
+        </div>
+        <div class="tim-card">
+          <img src="images/bowok-1796104805.png" alt="Vian Bowok" class="avatar-img" />
+          <h4>Vian Bowok</h4>
+          <p>Manajer Operasional</p>
+          <span class="tim-badge"><i class="fa-solid fa-clipboard-check"></i> Operasional</span>
+        </div>
+        <div class="tim-card">
+          <img src="images/team_3.jpg" alt="Lina Marlina" class="avatar-img" />
+          <h4>Lina Marlina</h4>
+          <p>Cake Decorator Lead</p>
+          <span class="tim-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> Tart Artist</span>
+        </div>
+        <div class="tim-card">
+          <img src="images/team_4.jpg" alt="Reza Putra" class="avatar-img" />
+          <h4>Reza Putra</h4>
+          <p>Barista & Quality Specialist</p>
+          <span class="tim-badge"><i class="fa-solid fa-mug-hot"></i> Beverage & QC</span>
+        </div>
+        <div class="tim-card">
+          <img src="images/team_5.jpg" alt="Maya Indah" class="avatar-img" />
+          <h4>Maya Indah</h4>
+          <p>Pastry & Croissant Baker</p>
+          <span class="tim-badge"><i class="fa-solid fa-bread-slice"></i> Pastry Artisan</span>
+        </div>
+        <div class="tim-card">
+          <img src="images/team_6.jpg" alt="Dimas Setiawan" class="avatar-img" />
+          <h4>Dimas Setiawan</h4>
+          <p>Donut & Bread Specialist</p>
+          <span class="tim-badge"><i class="fa-solid fa-cookie"></i> Bread Master</span>
+        </div>
+        <div class="tim-card">
+          <img src="images/team_7.jpg" alt="Anisa Rahma" class="avatar-img" />
+          <h4>Anisa Rahma</h4>
+          <p>Customer Relations & Custom Order</p>
+          <span class="tim-badge"><i class="fa-solid fa-comments"></i> Layanan Pelanggan</span>
+        </div>
+        <div class="tim-card">
+          <img src="images/team_8.jpg" alt="Kevin Wijaya" class="avatar-img" />
+          <h4>Kevin Wijaya</h4>
+          <p>Packaging & Logistik Pengiriman</p>
+          <span class="tim-badge"><i class="fa-solid fa-truck-fast"></i> Delivery & QC</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-medsos-row">
+        <span>Media Sosial Resmi Dapur Manis:</span>
+        <div class="footer-medsos-links">
+          <a href="https://wa.me/6285816098398" target="_blank" rel="noopener noreferrer" class="footer-icon-link link-wa" title="WhatsApp (0858-1609-8398)">
+            <i class="fa-brands fa-whatsapp" style="font-size:18px;"></i>
+            <span>WhatsApp</span>
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-icon-link link-ig" title="Instagram (@dapurmanis.bakery)">
+            <i class="fa-brands fa-instagram" style="font-size:18px;"></i>
+            <span>Instagram</span>
+          </a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="footer-icon-link link-tiktok" title="TikTok (@dapurmanis.official)">
+            <i class="fa-brands fa-tiktok" style="font-size:18px;"></i>
+            <span>TikTok</span>
+          </a>
+        </div>
+      </div>
+      <p>
+        &copy; 2026 <span>Dapur Manis</span>. Artisan Bakery & Patisserie. Seluruh Hak Cipta Dilindungi.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

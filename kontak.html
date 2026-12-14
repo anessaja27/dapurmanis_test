@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dapur Manis - Kontak & Media Sosial</title>
+    <meta
+      name="description"
+      content="Hubungi Dapur Manis via WhatsApp, Instagram, atau TikTok untuk pemesanan kue lezat dan konsultasi custom cake."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="logo">
+        <img src="assets/images/logo_dapurmanis.png" alt="Logo Dapur Manis" class="logo-img" />
+        <div class="logo-text">
+          <h1>Dapur Manis</h1>
+          <p>Kue Lezat, Harga Bersahabat</p>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="tentang.html">Tentang Kami</a></li>
+          <li><a href="kontak.html" class="aktif">Kontak</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- SECTION: KONTAK & MEDIA SOSIAL -->
+    <section class="section-kontak fade-in">
+      <h2>Hubungi & Ikuti Kami</h2>
+      <p class="deskripsi-kontak">
+        Punya pertanyaan seputar kue, ingin konsultasi custom cake, atau mau order langsung? Hubungi kami via WhatsApp atau ikuti media sosial resmi Dapur Manis di bawah ini! ✨
+      </p>
+
+      <!-- KARTU SALURAN MEDIA SOSIAL TOKO -->
+      <div class="medsos-kontak-grid">
+        <!-- 1. WHATSAPP -->
+        <a href="https://wa.me/6285816098398?text=Halo%20Admin%20Dapur%20Manis,%20saya%20ingin%20konsultasi%20pemesanan%20kue." target="_blank" rel="noopener noreferrer" class="medsos-card card-wa">
+          <div class="medsos-card-header">
+            <div class="medsos-icon-wrap wa-icon-bg">
+              <i class="fa-brands fa-whatsapp" style="font-size: 26px;"></i>
+            </div>
+            <span class="medsos-badge badge-wa"><i class="fa-solid fa-bolt" style="margin-right: 3px;"></i> Respon Cepat</span>
+          </div>
+          <div class="medsos-info">
+            <h4>WhatsApp Official</h4>
+            <div class="medsos-handle">0858-1609-8398</div>
+            <p>Konsultasi pesanan, cek stok kue harian & konfirmasi pesanan langsung dengan Admin.</p>
+          </div>
+          <div class="medsos-cta cta-wa">Chat WhatsApp ❯</div>
+        </a>
+
+        <!-- 2. INSTAGRAM -->
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="medsos-card card-ig">
+          <div class="medsos-card-header">
+            <div class="medsos-icon-wrap ig-icon-bg">
+              <i class="fa-brands fa-instagram" style="font-size: 26px;"></i>
+            </div>
+            <span class="medsos-badge badge-ig"><i class="fa-solid fa-camera" style="margin-right: 3px;"></i> @dapurmanis.bakery</span>
+          </div>
+          <div class="medsos-info">
+            <h4>Instagram</h4>
+            <div class="medsos-handle">@dapurmanis.bakery</div>
+            <p>Lihat katalog foto kue estetik, update menu mingguan & promo diskon menarik.</p>
+          </div>
+          <div class="medsos-cta cta-ig">Follow Instagram ❯</div>
+        </a>
+
+        <!-- 3. TIKTOK -->
+        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="medsos-card card-tiktok">
+          <div class="medsos-card-header">
+            <div class="medsos-icon-wrap tiktok-icon-bg">
+              <i class="fa-brands fa-tiktok" style="font-size: 24px;"></i>
+            </div>
+            <span class="medsos-badge badge-tiktok"><i class="fa-solid fa-music" style="margin-right: 3px;"></i> @dapurmanis.official</span>
+          </div>
+          <div class="medsos-info">
+            <h4>TikTok</h4>
+            <div class="medsos-handle">@dapurmanis.official</div>
+            <p>Tonton video proses *behind-the-scenes* baking, tips cake decorating & review kue.</p>
+          </div>
+          <div class="medsos-cta cta-tiktok">Ikuti TikTok ❯</div>
+        </a>
+      </div>
+
+      <!-- FORMULIR KONTAK VIA WHATSAPP -->
+      <div class="form-kontak">
+        <div class="form-kontak-head">
+          <h3><i class="fa-solid fa-envelope" style="margin-right: 6px;"></i> Formulir Konsultasi & Pemesanan Kue</h3>
+          <p>Isi formulir dan pesan Anda akan langsung otomatis terhubung ke WhatsApp Admin</p>
+        </div>
+
+        <form id="formKontak" onsubmit="kirimPesan(event)">
+          <label for="nama">Nama Lengkap *</label>
+          <input type="text" id="nama" placeholder="Masukkan nama lengkap Anda" required oninput="bersihkanError(this, 'errNama')" />
+          <div class="error-msg" id="errNama"><i class="fa-solid fa-circle-exclamation" style="margin-right: 4px;"></i> Nama tidak boleh kosong.</div>
+
+          <label for="whatsapp">Nomor WhatsApp *</label>
+          <input type="tel" id="whatsapp" placeholder="Contoh: 081234567890" required oninput="bersihkanError(this, 'errWhatsapp')" />
+          <div class="error-msg" id="errWhatsapp"><i class="fa-solid fa-circle-exclamation" style="margin-right: 4px;"></i> Masukkan nomor WhatsApp yang valid (minimal 6 digit angka).</div>
+
+          <label for="jenis">Kategori Kue / Kebutuhan *</label>
+          <select id="jenis" required onchange="bersihkanError(this, 'errJenis')">
+            <option value="">-- Pilih Kategori Kue --</option>
+            <option value="Kue Ulang Tahun & Custom Tart">🎂 Kue Ulang Tahun & Custom Tart</option>
+            <option value="Kue Pernikahan & Hantaran">💍 Kue Pernikahan & Hantaran</option>
+            <option value="Aneka Kue Potong & Dessert Box">🍰 Aneka Kue Potong & Dessert Box</option>
+            <option value="Pastry, Pie & Croissant">🥐 Pastry, Pie & Croissant</option>
+            <option value="Snack Box & Pesanan Acara Kantor">📦 Snack Box & Pesanan Acara Kantor</option>
+            <option value="Pertanyaan & Konsultasi Umum">❓ Pertanyaan & Konsultasi Umum</option>
+          </select>
+          <div class="error-msg" id="errJenis"><i class="fa-solid fa-circle-exclamation" style="margin-right: 4px;"></i> Silakan pilih kategori pesanan.</div>
+
+          <label for="pesan">Pesan / Detail Kebutuhan *</label>
+          <textarea
+            id="pesan"
+            placeholder="Tuliskan detail pesanan kue, tanggal acara, rasa favorit, ucapan di kue, atau pertanyaan Anda..."
+            required
+            oninput="bersihkanError(this, 'errPesan')"
+          ></textarea>
+          <div class="error-msg" id="errPesan"><i class="fa-solid fa-circle-exclamation" style="margin-right: 4px;"></i> Pesan tidak boleh kosong.</div>
+
+          <button type="submit" class="btn-kirim-wa">
+            <i class="fa-brands fa-whatsapp" style="font-size: 1.1em; margin-right: 6px;"></i> Kirim Pesan via WhatsApp
+          </button>
+          
+          <div class="sukses-msg" id="sukses">
+            <i class="fa-solid fa-circle-check" style="color: #27ae60; margin-right: 6px;"></i> Pesan disiapkan! Sedang mengalihkan ke WhatsApp Admin Dapur Manis...
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-medsos-row">
+        <span>Media Sosial Resmi Dapur Manis:</span>
+        <div class="footer-medsos-links">
+          <a href="https://wa.me/6285816098398" target="_blank" rel="noopener noreferrer" class="footer-icon-link link-wa" title="WhatsApp (0858-1609-8398)">
+            <i class="fa-brands fa-whatsapp" style="font-size:18px;"></i>
+            <span>WhatsApp</span>
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-icon-link link-ig" title="Instagram (@dapurmanis.bakery)">
+            <i class="fa-brands fa-instagram" style="font-size:18px;"></i>
+            <span>Instagram</span>
+          </a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="footer-icon-link link-tiktok" title="TikTok (@dapurmanis.official)">
+            <i class="fa-brands fa-tiktok" style="font-size:18px;"></i>
+            <span>TikTok</span>
+          </a>
+        </div>
+      </div>
+      <p>
+        &copy; 2026 <span>Dapur Manis</span>. Artisan Bakery & Patisserie. Seluruh Hak Cipta Dilindungi.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
